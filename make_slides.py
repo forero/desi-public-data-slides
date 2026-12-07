@@ -227,6 +227,37 @@ From \texttt{tiles-iron.csv}; script in \texttt{scripts/plot\_footprints.py}.
 From \texttt{tiles-fuji.csv}.
 \end{frame}
 
+
+\begin{frame}{EDR rosettes and overlapping fields}
+\centering\scriptsize\renewcommand{\arraystretch}{0.85}
+\begin{tabular}{rrrl}
+Rosette & RA [deg] & Dec [deg] & Field \\ \hline
+R0 & 150.10 & 2.18 & \textbf{COSMOS}, DES/LSST deep, CFHTLS-D2, HSC UD, VVDS-F10 \\
+R1 & 179.60 & 0.00 & \textbf{GAMA} G12, KiDS-N \\
+R2 & 183.10 & 0.00 & \textbf{GAMA} G12, KiDS-N \\
+R3 & 189.90 & 61.80 & GOODS-North \\
+R4 & 194.75 & 28.20 & Coma cluster \\
+R5 & 210.00 & 5.00 & VVDS-F14 \\
+R6 & 215.50 & 52.50 & DEEP2, CFHTLS-D3/W3 \\
+R7 & 217.80 & 34.40 & Bo\"otes NDWFS/AGES \\
+R8 & 216.30 & -0.60 & \textbf{GAMA} G15, HSC DR2, KiDS-N \\
+R9 & 219.80 & -0.60 & \textbf{GAMA} G15, HSC DR2, KiDS-N \\
+R10 & 218.05 & 2.43 & \textbf{GAMA} G15, HSC DR2, KiDS-N \\
+R11 & 242.75 & 54.98 & ELAIS-N1, HSC deep \\
+R12 & 241.05 & 43.45 & HSC DR2 \\
+R13 & 245.88 & 43.45 & HSC DR2 \\
+R14 & 252.50 & 34.50 & XDEEP2 \\
+R15 & 269.73 & 66.02 & Ecliptic pole, Euclid deep \\
+R16 & 194.75 & 24.70 & Coma outskirts \\
+R17 & 212.80 & -0.60 & \textbf{GAMA} G15, HSC DR2, KiDS-N \\
+R18 & 269.73 & 62.52 & Near ecliptic pole \\
+R19 & 236.10 & 43.45 & HSC DR2 \\
+\end{tabular}
+
+\vspace{0.4em}
+Rosette number = ASTRA-DESI \texttt{ZONE}. From Zapata-Zuluaga et al. 2026 (arXiv:2604.01456), Table 1.
+\end{frame}
+
 \begin{frame}{Ways to get the data}
 \begin{itemize}
 \item Direct download (HTTPS): \url{https://data.desi.lbl.gov/public/}
