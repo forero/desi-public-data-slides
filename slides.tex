@@ -277,6 +277,36 @@ Data: \url{https://data.desi.lbl.gov/public/edr/vac/edr/mgii-absorber/v1.0/}
 \end{frame}
 
 
+\section{FastSpecFit and FastPhot}
+
+\begin{frame}[t]{FastSpecFit and FastPhot: inputs and outputs}
+\footnotesize
+\begin{columns}[t]
+\column{0.5\textwidth}
+\textbf{FastSpecFit} (\texttt{fastspec})
+\begin{itemize}
+\item Fits jointly the DESI b, r, z spectrum and the $g, r, z$ + WISE W1 to W4 photometry
+\item Redshift fixed: Redrock, or QuasarNet for QSO targets
+\item Stellar population templates (Chabrier IMF) with dust ($\tau_V$) and velocity dispersion
+\item Emission lines: 46 lines, Ly$\alpha$ to [S\,III], with broad Balmer components and tied narrow-line widths
+\item Outputs: \texttt{LOGMSTAR}, \texttt{SFR}, \texttt{AGE}, \texttt{ZZSUN}, \texttt{TAUV}, \texttt{VDISP}, \texttt{DN4000}; line fluxes, EWs, widths and shifts; rest-frame magnitudes and K-corrections; aperture corrections
+\item HDUs: \texttt{METADATA}, \texttt{SPECPHOT}, \texttt{FASTSPEC}, \texttt{MODELS} (best-fit continuum and line spectra)
+\end{itemize}
+\column{0.48\textwidth}
+\textbf{FastPhot} (\texttt{fastphot})
+\begin{itemize}
+\item Fits only the photometry: $g, r, z$ + WISE W1 to W4
+\item Same templates, fixed at the DESI redshift
+\item Outputs: the same stellar and rest-frame quantities (\texttt{LOGMSTAR}, \texttt{SFR}, \texttt{DN4000\_MODEL}, absolute magnitudes, K-corrections)
+\item No emission lines, no model spectra: only \texttt{METADATA} and \texttt{SPECPHOT}
+\end{itemize}
+\vspace{0.5em}
+About 18 M objects in DR1, one row per spectrum.\\[0.5em]
+Docs: \url{https://fastspecfit.readthedocs.io}\\
+Cite Moustakas et al. 2023 (ascl:2308.005) and Moustakas et al. 2026 (arXiv:2611.22914)
+\end{columns}
+\end{frame}
+
 \section{AGN catalogs}
 
 \begin{frame}{AGN catalogs in DESI: overview}
