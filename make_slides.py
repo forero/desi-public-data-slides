@@ -142,18 +142,27 @@ def esc(s):
     return s.replace("&", r"\&").replace("%", r"\%").replace("_", r"\_").replace("#", r"\#")
 
 
-def vac_frame(rel, i, n, slug, title, what, data):
-    return rf"""
-\begin{{frame}}{{{esc(title)}}}
-\small {rel.upper()} value-added catalog {i} of {n}
-\vspace{{1em}}
-\begin{{itemize}}
-\item {esc(what)}
-\item Docs: \url{{{DOC.format(rel=rel, slug=slug)}}}
-\item Data: \url{{{data}}}
-\end{{itemize}}
-\end{{frame}}
+def vac_frames(rel, vacs, per=4):
+    """Up to `per` catalogs per slide, one bullet per catalog."""
+    n = -(-len(vacs) // per)  # number of slides; sizes balanced, never above `per`
+    bounds = [round(i * len(vacs) / n) for i in range(n + 1)]
+    chunks = [vacs[bounds[i]:bounds[i + 1]] for i in range(n)]
+    frames = []
+    for k, chunk in enumerate(chunks, 1):
+        items = "".join(
+            rf"""\item \textbf{{{esc(title)}}}: {esc(what)}\\
+Docs: \url{{{DOC.format(rel=rel, slug=slug)}}}\\
+Data: \url{{{data}}}
 """
+            for slug, title, what, data in chunk)
+        frames.append(rf"""
+\begin{{frame}}{{{rel.upper()} value-added catalogs ({k}/{len(chunks)})}}
+\footnotesize
+\begin{{itemize}}\setlength{{\itemsep}}{{0.8em}}
+{items}\end{{itemize}}
+\end{{frame}}
+""")
+    return "".join(frames)
 
 
 HEAD = r"""\documentclass[aspectratio=169,11pt]{beamer}
@@ -258,7 +267,7 @@ print(len(z), good.sum())
 \item List: \url{https://data.desi.lbl.gov/doc/vac/}
 \end{itemize}
 \vspace{0.5em}
-Next slides: one VAC per slide, DR1 first, then EDR.
+Next slides: up to four VACs per slide, DR1 first, then EDR.
 Last: the ASTRA-DESI cosmic-web catalogs, which are non-official VACs.
 \end{frame}
 """
@@ -411,11 +420,9 @@ HEAD = HEAD.replace("@SELECTION@", f"Shown here: the {len(DR1)} DR1 and {len(EDR
 
 out = [HEAD]
 out.append("\n\\section{DR1 VACs}\n")
-for i, v in enumerate(DR1, 1):
-    out.append(vac_frame("dr1", i, len(DR1), *v))
+out.append(vac_frames("dr1", DR1))
 out.append("\n\\section{EDR VACs}\n")
-for i, v in enumerate(EDR, 1):
-    out.append(vac_frame("edr", i, len(EDR), *v))
+out.append(vac_frames("edr", EDR))
 out.append(COSMIC)
 open("slides.tex", "w").write("".join(out))
 print(len(DR1), len(EDR))
