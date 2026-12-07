@@ -285,13 +285,15 @@ COSMIC = r"""
 \footnotesize
 \begin{tabular}{llll}
 VAC & Release & Method & Objects \\ \hline
-AGN/Galaxy Classification & DR1 & emission-line and WISE diagnostics & 1,397,603 \\
+AGN/Galaxy Classification & DR1 & emission-line and WISE diagnostics & 17,995,599 \\
 AGN Host Galaxies (CIGALE) & DR1 & SED fitting with an AGN component & 17,149,172 \\
 AGN Host Galaxies (CIGALE) & EDR & same as DR1 & 1,286,124 \\
 BHMass & DR1 & single-epoch Mg II black hole masses & 490,468 \\
 \end{tabular}
 \vspace{1em}
 \begin{itemize}
+\item The classification and CIGALE catalogs cover all galaxies and quasars; AGN are flagged, not pre-selected
+\item EDR is about 13 times smaller than DR1
 \item All of them join with the redshift catalogs on \texttt{TARGETID}
 \end{itemize}
 \end{frame}
