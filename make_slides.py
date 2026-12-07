@@ -252,7 +252,8 @@ print(len(z), good.sum())
 \begin{frame}{Value-added catalogs (VACs)}
 \begin{itemize}
 \item Catalogs built by DESI working groups on top of the redshifts and spectra
-\item DR1: 30 VACs. EDR: 16 VACs.
+\item DR1 has 30 VACs, EDR has 16
+\item @SELECTION@
 \item Each one has a documentation page and a data directory
 \item List: \url{https://data.desi.lbl.gov/doc/vac/}
 \end{itemize}
@@ -395,6 +396,18 @@ BGS $0.01<z<0.6$, LRG $0.4<z<1.1$,\\ ELG $0.6<z<1.6$, QSO $0.6<z<3.5$
 
 \end{document}
 """
+
+# Only the VACs closest to galaxy and quasar physics are shown.
+KEEP_DR1 = ["bgs-groups", "gfinder", "desivast", "extragalactic-dwarfs", "hetdex", "fastspecfit",
+            "fastphot", "emfit", "stellar-mass-emline", "strong-lensing", "agngal", "cigale",
+            "qmassiron", "zlya", "dla-cnn-gp", "dla-toolkit", "civ-absorber", "mgii-absorber"]
+KEEP_EDR = ["fastspecfit", "stellar-mass-emline", "provabgs", "cigale", "qso", "balqso",
+            "dlaqso", "mgii-absorber"]
+NDR1, NEDR = len(DR1), len(EDR)
+DR1 = sorted([v for v in DR1 if v[0] in KEEP_DR1], key=lambda v: KEEP_DR1.index(v[0]))
+EDR = sorted([v for v in EDR if v[0] in KEEP_EDR], key=lambda v: KEEP_EDR.index(v[0]))
+assert len(DR1) == len(KEEP_DR1) and len(EDR) == len(KEEP_EDR)
+HEAD = HEAD.replace("@SELECTION@", f"Shown here: the {len(DR1)} DR1 and {len(EDR)} EDR VACs closest to galaxy and quasar physics")
 
 out = [HEAD]
 out.append("\n\\section{DR1 VACs}\n")
