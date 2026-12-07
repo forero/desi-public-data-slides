@@ -302,7 +302,7 @@ COSMIC = r"""
 \item BGS ANY 5.52 M; BGS BRIGHT 3.96 M; LRG 2.14 M; ELG 2.43 M; QSO 1.22 M objects
 \item Folders: \texttt{raw/}, \texttt{classification/}, \texttt{probabilities/}, \texttt{properties/}, \texttt{void\_catalogs/}
 \item \texttt{properties/} carries stellar mass and SFR from the DR1 stellar-mass-emline VAC
-\item About 67 GB in total; \texttt{probabilities.tar.gz} alone is 141 MB
+\item About 67 GB in total: \texttt{raw} 43.3 GB, \texttt{classification} 23.5 GB, \texttt{properties} 289 MB, \texttt{probabilities} 141 MB, \texttt{void\_catalogs} 13 MB
 \end{itemize}
 \end{frame}
 
