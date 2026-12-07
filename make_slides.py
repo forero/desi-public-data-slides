@@ -212,6 +212,21 @@ Root URL & \url{https://data.desi.lbl.gov/public/edr} & \url{https://data.desi.l
 \end{itemize}
 \end{frame}
 
+
+\begin{frame}{DR1 footprint}
+\centering
+\includegraphics[width=\textwidth]{figs/footprint_dr1.png}\\
+\small Main-survey tiles in DR1 (May 2021 to June 2022). Each circle is one 3.2-degree DESI pointing.\\
+From \texttt{tiles-iron.csv}; script in \texttt{scripts/plot\_footprints.py}.
+\end{frame}
+
+\begin{frame}{EDR footprint: the rosettes}
+\centering
+\includegraphics[width=\textwidth]{figs/footprint_edr.png}\\
+\small The One-Percent Survey (SV3) observed 20 rosettes many times: complete, deep samples over about 175 deg$^2$.\\
+From \texttt{tiles-fuji.csv}.
+\end{frame}
+
 \begin{frame}{Ways to get the data}
 \begin{itemize}
 \item Direct download (HTTPS): \url{https://data.desi.lbl.gov/public/}
