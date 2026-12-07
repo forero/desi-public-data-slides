@@ -230,6 +230,62 @@ Data: \url{https://data.desi.lbl.gov/public/edr/vac/edr/mgii-absorber/v1.0/}
 \end{itemize}
 \end{frame}
 
+
+\section{AGN catalogs}
+
+\begin{frame}{AGN catalogs in DESI: overview}
+\footnotesize
+\begin{tabular}{llll}
+VAC & Release & Method & Objects \\ \hline
+AGN/Galaxy Classification & DR1 & emission-line and WISE diagnostics & 1,397,603 \\
+AGN Host Galaxies (CIGALE) & DR1 & SED fitting with an AGN component & 17,149,172 \\
+AGN Host Galaxies (CIGALE) & EDR & same as DR1 & 1,286,124 \\
+BHMass & DR1 & single-epoch Mg II black hole masses & 490,468 \\
+\end{tabular}
+\vspace{1em}
+\begin{itemize}
+\item All of them join with the redshift catalogs on \texttt{TARGETID}
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t]{AGN/Galaxy Classification (DR1, \texttt{agngal})}
+\small
+\begin{itemize}
+\item All DR1 extragalactic spectra with $z>0.001$, from every target class (BGS, LRG, ELG, QSO, MWS, secondary)
+\item Optical and UV diagnostics: [N\,II], [S\,II], [O\,I] and He\,II BPT, WHAN, BLUE, MEx, KEx, [Ne\,V]
+\item Infrared: WISE colour cuts (Jarrett 2011, Stern 2012, Mateos 2012, Assef 2018, Yao 2020, Hviding 2022)
+\item Broad lines flagged at FWHM $\geq$ 1200 km/s (H$\alpha$, H$\beta$, Mg\,II, C\,IV)
+\item Line fluxes from FastSpecFit; no SED fitting
+\item Key columns: \texttt{OPT\_UV\_TYPE}, \texttt{IR\_TYPE}, \texttt{AGN\_MASKBITS}; second HDU with fluxes, widths and \texttt{LOGMSTAR}
+\item File \texttt{agngal\_desi.fits}, tutorial in \texttt{v1.0/tutorial/}
+\item Cite Juneau et al. (in preparation)
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t]{AGN Host Galaxies Physical Properties (CIGALE, DR1 and EDR)}
+\small
+\begin{itemize}
+\item Every good galaxy and QSO spectrum, any target class: about 17 M in DR1, 1.3 M in EDR
+\item CIGALE SED fits to $g, r, z$ and WISE W1 to W4, with the Fritz et al. (2006) AGN model
+\item Delayed SFH, Bruzual \& Charlot (2003), Chabrier IMF, Calzetti attenuation, Dale (2014) dust
+\item Key columns: \texttt{LOGM}, \texttt{LOGSFR}, \texttt{AGNFRAC}, \texttt{AGNLUM}, \texttt{AGNPSY} (viewing angle, type 1 or 2), quality flags
+\item Files: \texttt{IronPhysProp\_v1.2.fits} (DR1), \texttt{FujiPhysProp\_v1.4.fits} (EDR), plus Afterburner-redshift versions
+\item Cite Siudek et al. 2024, A\&A 691, A308
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t]{BHMass (DR1, \texttt{qmassiron})}
+\small
+\begin{itemize}
+\item 490,468 main-survey quasars with $0.6<z<1.6$ and $r<22$
+\item Mg\,II line fitted with DASpec; FastSpecFit values also included
+\item Single-epoch black hole masses with five calibrations: Vestergaard \& Osmer 2009, Shen et al. 2011, Le et al. 2020, Yu et al. 2023, Pan et al. 2025 (iron-corrected)
+\item Key columns: \texttt{FWHM\_DAS}, \texttt{L3000\_DAS}, \texttt{LOGMASS\_DAS\_Pan25}
+\item File \texttt{VAC\_BHmass\_338\_v1.7.fits}
+\item Cite Pan et al. (in preparation)
+\end{itemize}
+\end{frame}
+
 \begin{frame}{Cosmic-web catalogs: ASTRA-DESI (non-official VACs)}
 \begin{itemize}
 \item ASTRA classifies every galaxy as void, sheet, filament or knot, with probabilities from 100 random realizations
