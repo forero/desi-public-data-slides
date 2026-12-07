@@ -188,6 +188,11 @@ HEAD = r"""\documentclass[aspectratio=169,11pt]{beamer}
 
 \begin{frame}
 \titlepage
+\vspace{-1.5em}
+\begin{center}
+\includegraphics[height=0.2\textheight]{figs/qr_repo.png}\\
+\footnotesize Slides: \url{https://github.com/forero/desi-public-data-slides}
+\end{center}
 \end{frame}
 
 \begin{frame}{Two public releases}
@@ -402,6 +407,11 @@ BGS $0.01<z<0.6$, LRG $0.4<z<1.1$,\\ ELG $0.6<z<1.6$, QSO $0.6<z<3.5$
 \item Acknowledgments (required): \url{https://data.desi.lbl.gov/doc/acknowledgments/}
 \item Cite the release paper and the paper of each VAC you use
 \end{itemize}
+\vspace{1em}
+\begin{center}
+\includegraphics[height=0.25\textheight]{figs/qr_repo.png}\\
+\small These slides: \url{https://github.com/forero/desi-public-data-slides}
+\end{center}
 \end{frame}
 
 \end{document}
