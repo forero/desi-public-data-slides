@@ -399,7 +399,7 @@ BGS $0.01<z<0.6$, LRG $0.4<z<1.1$,\\ ELG $0.6<z<1.6$, QSO $0.6<z<3.5$
 
 # Only the VACs closest to galaxy and quasar physics are shown.
 KEEP_DR1 = ["bgs-groups", "gfinder", "desivast", "extragalactic-dwarfs", "hetdex", "fastspecfit",
-            "fastphot", "emfit", "stellar-mass-emline", "strong-lensing", "agngal", "cigale",
+            "fastphot", "emfit", "stellar-mass-emline", "agngal", "cigale",
             "qmassiron", "zlya", "dla-cnn-gp", "dla-toolkit", "civ-absorber", "mgii-absorber"]
 KEEP_EDR = ["fastspecfit", "stellar-mass-emline", "provabgs", "cigale", "qso", "balqso",
             "dlaqso", "mgii-absorber"]
