@@ -290,6 +290,7 @@ COSMIC = r"""
 \item The 20 EDR rosettes (zones 00 to 19)
 \item BGS 241,746; LRG 112,649; ELG 267,345; QSO 35,566 objects
 \item Folders: \texttt{raw/}, \texttt{classification/}, \texttt{probabilities/}
+\item About 5 GB in total: \texttt{raw} 4.0 GB, \texttt{classification} 968 MB, \texttt{probabilities} 5.9 MB
 \item Paper: Zapata-Zuluaga et al. 2026, arXiv:2604.01456
 \end{itemize}
 \end{frame}
